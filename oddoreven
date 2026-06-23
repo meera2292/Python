@@ -1,0 +1,18 @@
+n = int(input("Enter a number: "))
+
+isPrime = [True] * (n + 1)
+
+if n >= 0:
+    isPrime[0] = False
+if n >= 1:
+    isPrime[1] = False
+
+for p in range(2, int(n**0.5) + 1):
+    if isPrime[p]:
+        for i in range(p * p, n + 1, p):
+            isPrime[i] = False
+
+if isPrime[n]:
+    print("Prime")
+else:
+    print("Not Prime")
